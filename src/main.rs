@@ -11,6 +11,7 @@ fn main() {
 
         let command = buf.trim();
         match command {
+            "exit" => break,
             _ => eprintln!("{}: command not found", command)
         }
     }
