@@ -1,8 +1,20 @@
 #[allow(unused_imports)]
 use std::io::{self, Write};
 
-fn echo(args: &str) {
-    println!("{}", args);
+const ALLOWED_COMMANDS: &[&str] = &["exit", "echo", "type"];
+
+fn unknown_command(command: &str) {
+    eprintln!("{command}: command not found");
+}
+fn echo_command(args: &str) {
+    println!("{args}");
+}
+fn type_command(args: &str) {
+    if ALLOWED_COMMANDS.contains(&args) {
+        println!("{args} is a shell builtin")
+    } else {
+        unknown_command(args);
+    }
 }
 fn main() {
     loop {
@@ -17,10 +29,12 @@ fn main() {
             Some((command, rest)) => (command, rest),
             None => (input, "")
         };
+
         match command {
             "exit" => break,
-            "echo" => echo(args),
-            _ => eprintln!("{}: command not found", command)
+            "echo" => echo_command(args),
+            "type" => type_command(args),
+            _ => unknown_command(command)
         }
     }
 }
