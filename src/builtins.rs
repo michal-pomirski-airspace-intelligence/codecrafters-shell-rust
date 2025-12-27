@@ -27,6 +27,7 @@ fn try_run_executable(name: &str, args: &str) -> bool {
             let mut command = Command::new(name);
             let executable = command.args(args.split_whitespace());
             let _ = executable.spawn();
+            println!();
             true
         }
         None => false,
