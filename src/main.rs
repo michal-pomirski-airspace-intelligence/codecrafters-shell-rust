@@ -2,10 +2,6 @@
 use std::io::{self, Write};
 
 const ALLOWED_COMMANDS: &[&str] = &["exit", "echo", "type"];
-
-fn unknown_command(command: &str) {
-    eprintln!("{command}: command not found");
-}
 fn echo_command(args: &str) {
     println!("{args}");
 }
@@ -13,7 +9,7 @@ fn type_command(args: &str) {
     if ALLOWED_COMMANDS.contains(&args) {
         println!("{args} is a shell builtin")
     } else {
-        unknown_command(args);
+        eprintln!("{args}: not found")
     }
 }
 fn main() {
@@ -34,7 +30,7 @@ fn main() {
             "exit" => break,
             "echo" => echo_command(args),
             "type" => type_command(args),
-            _ => unknown_command(command)
+            _ => eprintln!("{command}: command not found")
         }
     }
 }
