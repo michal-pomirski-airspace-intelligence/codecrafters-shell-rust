@@ -4,4 +4,12 @@ use std::io::{self, Write};
 fn main() {
     print!("$ ");
     io::stdout().flush().unwrap();
+
+    let mut buf = String::new();
+    io::stdin().read_line(&mut buf).unwrap_or_default();
+
+    let command = buf.trim();
+    match command {
+        _ => eprintln!("{}: command not found", command)
+    }
 }
